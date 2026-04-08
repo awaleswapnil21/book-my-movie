@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Professional Theatre Management System website" />
+  <title>Theatre Management System</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container nav-wrap">
+      <a href="#home" class="brand">
+        <span class="brand-mark">TM</span>
+        <span class="brand-text">Theatre Management System</span>
+      </a>
+      <button class="menu-btn" id="menuBtn" aria-label="Toggle menu" aria-expanded="false">Menu</button>
+      <nav class="nav" id="siteNav">
+        <a href="#home">Overview</a>
+        <a href="#dashboard">Dashboard</a>
+        <a href="#movies">Movies</a>
+        <a href="#shows">Shows</a>
+        <a href="#bookings">Bookings</a>
+        <a href="#contact" class="cta-link">Request Demo</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="home">
+    <section class="hero section">
+      <div class="container hero-grid">
+        <div class="hero-copy reveal">
+          <p class="eyebrow">Cinema Operations Platform</p>
+          <h1>Run your theatre with precision and style.</h1>
+          <p>
+            Manage movies, schedule shows, track seat inventory, and process bookings from one professional dashboard.
+            Built for multiplex teams and independent theatres.
+          </p>
+          <div class="hero-actions">
+            <a href="#dashboard" class="btn btn-primary">Open Dashboard</a>
+            <a href="#bookings" class="btn btn-secondary">Manage Bookings</a>
+          </div>
+          <ul class="hero-stats">
+            <li><strong>2.4M+</strong><span>Tickets Processed</span></li>
+            <li><strong>99.2%</strong><span>Uptime</span></li>
+            <li><strong>48</strong><span>Active Screens</span></li>
+          </ul>
+        </div>
+        <aside class="hero-panel reveal delay-1">
+          <h2>Today at a glance</h2>
+          <div class="panel-grid">
+            <div><span>Bookings</span><strong>1,284</strong></div>
+            <div><span>Occupancy</span><strong>78%</strong></div>
+            <div><span>Top Title</span><strong>Galactic Drift</strong></div>
+            <div><span>Revenue</span><strong>INR 19.6 Lakh</strong></div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <section class="dashboard section" id="dashboard">
+      <div class="container">
+        <div class="section-head reveal">
+          <p class="eyebrow">Operations Dashboard</p>
+          <h2>Live KPIs for business performance.</h2>
+        </div>
+
+        <div class="kpi-grid">
+          <article class="kpi-card reveal">
+            <p>Daily Revenue</p>
+            <h3 data-week="INR 19.6L" data-month="INR 5.8Cr" data-quarter="INR 16.9Cr">INR 19.6L</h3>
+            <span>+8.3% vs last period</span>
+          </article>
+          <article class="kpi-card reveal delay-1">
+            <p>Tickets Sold</p>
+            <h3 data-week="8,942" data-month="34,820" data-quarter="1,02,770">8,942</h3>
+            <span>Strong weekend trend</span>
+          </article>
+          <article class="kpi-card reveal delay-2">
+            <p>Avg Seat Fill</p>
+            <h3 data-week="78%" data-month="74%" data-quarter="71%">78%</h3>
+            <span>Premium screens leading</span>
+          </article>
+          <article class="kpi-card reveal">
+            <p>Refund Rate</p>
+            <h3 data-week="1.4%" data-month="1.8%" data-quarter="2.1%">1.4%</h3>
+            <span>Improved booking confidence</span>
+          </article>
+        </div>
+
+        <div class="range-switch reveal">
+          <button class="chip is-active" data-range="week">This Week</button>
+          <button class="chip" data-range="month">This Month</button>
+          <button class="chip" data-range="quarter">This Quarter</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="movies section" id="movies">
+      <div class="container">
+        <div class="section-head reveal">
+          <p class="eyebrow">Movie Library</p>
+          <h2>Current titles in circulation.</h2>
+        </div>
+        <div class="cards" id="movieCards"></div>
+      </div>
+    </section>
+
+    <section class="shows section" id="shows">
+      <div class="container">
+        <div class="section-head reveal">
+          <p class="eyebrow">Show Scheduling</p>
+          <h2>Upcoming screenings and seat availability.</h2>
+        </div>
+
+        <div class="table-wrap reveal">
+          <table>
+            <thead>
+              <tr>
+                <th>Movie</th>
+                <th>Auditorium</th>
+                <th>Time</th>
+                <th>Price</th>
+                <th>Available Seats</th>
+              </tr>
+            </thead>
+            <tbody id="showsTableBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section class="bookings section" id="bookings">
+      <div class="container booking-layout">
+        <div class="section-head reveal">
+          <p class="eyebrow">Booking Management</p>
+          <h2>Create and track customer reservations.</h2>
+          <p class="sub">Submit a booking request and monitor recent activity below.</p>
+        </div>
+
+        <form id="bookingForm" class="booking-form reveal delay-1" novalidate>
+          <label for="customerName">Customer Name</label>
+          <input id="customerName" name="customerName" type="text" required />
+
+          <label for="customerEmail">Customer Email</label>
+          <input id="customerEmail" name="customerEmail" type="email" required />
+
+          <label for="showSelect">Select Show</label>
+          <select id="showSelect" name="showSelect" required></select>
+
+          <label for="seatsBooked">Seats</label>
+          <input id="seatsBooked" name="seatsBooked" type="number" min="1" max="10" required />
+
+          <button type="submit" class="btn btn-primary full">Create Booking</button>
+          <p id="bookingFeedback" class="feedback" role="status" aria-live="polite"></p>
+        </form>
+
+        <div class="recent-bookings reveal delay-2">
+          <h3>Recent Bookings</h3>
+          <ul id="recentBookingList"></ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="contact section" id="contact">
+      <div class="container contact-box reveal">
+        <h2>Request a live product demo</h2>
+        <p>For onboarding, enterprise pricing, and integrations, contact our team.</p>
+        <a href="mailto:demo@theatrems.com" class="btn btn-primary">demo@theatrems.com</a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-wrap">
+      <p>© 2026 Theatre Management System. All rights reserved.</p>
+      <a href="#home">Back to top</a>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

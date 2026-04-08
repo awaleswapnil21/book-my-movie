@@ -1,0 +1,34 @@
+import React from 'react';
+import { BrowserRouter as Router, Routes, Route, Link, NavLink } from 'react-router-dom';
+import { MoviesList, MovieForm, ShowsList, ShowForm, BookingsList, BookingForm } from './components';
+import './App.css';
+
+function App() {
+  return (
+    <Router>
+      <div className="App">
+        <nav className="navbar">
+          <h1>🎭 Theatre Management System</h1>
+          <div className="nav-links">
+            <NavLink to="/" className={({ isActive }) => isActive ? 'active' : ''}>Movies</NavLink>
+            <NavLink to="/shows" className={({ isActive }) => isActive ? 'active' : ''}>Shows</NavLink>
+            <NavLink to="/bookings" className={({ isActive }) => isActive ? 'active' : ''}>Bookings</NavLink>
+          </div>
+        </nav>
+
+        <div className="container">
+          <Routes>
+            <Route path="/" element={<MoviesList />} />
+            <Route path="/movies/add" element={<MovieForm />} />
+            <Route path="/shows" element={<ShowsList />} />
+            <Route path="/shows/add" element={<ShowForm />} />
+            <Route path="/shows/:id/book" element={<BookingForm />} />
+            <Route path="/bookings" element={<BookingsList />} />
+          </Routes>
+        </div>
+      </div>
+    </Router>
+  );
+}
+
+export default App;
